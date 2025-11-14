@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/destyle.css@1.0.15/destyle.css">
+<style>
+@import url(https://fonts.googleapis.com/css2?family=Oswald:wght@100;200;300;400;500;600;700;800&display=swap);
+
+/*
+COLORS
+======================= */
+:root {
+  --base_color1:#111;
+  --base_color2:#cb0000;
+  --base_color3:#fff;
+  --color_font:#fff;
+}
+/*
+COLORS
+======================= */
+
+body {
+  color: var(--color_font);
+  background: var(--base_color1);
+  padding: 0;
+  height: 100vh;
+}
+.button-box {
+  width:500px;
+  margin:3rem auto 0;
+}
+.button .btn-frame-gradation {
+  width: 100%;
+  height:auto;
+  border-radius: 50px;
+  overflow: hidden;
+  position: relative;
+/*   transition: all 0s ease-out 0s; */
+  transform: translatez(0);
+}
+.btn-frame-gradation-wrap {
+  border-radius: 50px;
+  border: 3px solid var(--base_color2);
+  padding: 10px;
+  text-align: center;
+  font-size: 2rem;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 500;
+}
+.btn-frame-gradation-wrap .gradient {
+  width: 300%;
+  height: 100%;
+  margin: auto;
+  display: block;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: auto;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--base_color1) 0%, var(--base_color2) 94%, var(--base_color1) 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr="#111", endColorstr="#111",GradientType=1 );
+/*   transition: all 0s ease-out 0s; */
+  transform: translateX(-35%);
+}
+.btn-frame-gradation-wrap:hover {
+  border: 3px solid var(--base_color2);
+  transition: all 0.3s ease-out 0.1s;
+} /* ボーダーカラーに関して、今回は特に変化はさせない */
+.btn-frame-gradation-wrap:hover .gradient {
+  transform: translateX(100%);
+  transition: all 0.8s ease-out 0s;
+}
+
+.btn-frame-gradation-wrap::after {
+  content: '';
+  position: absolute;
+  bottom: 12%;
+  left: 30%;
+  transform: translate(-30%);
+  width: 40%;
+  height: 2px;
+  background: var(--base_color3);
+  transition: all .3s;
+  transform: scale(0, 1);
+  transform-origin: center top;
+}
+.btn-frame-gradation-wrap:hover::after {
+  transform: scale(1, 1);
+}
+	</style>
+</head>
+<body>
+
+<div class="button-box">
+  <div class="button">
+    <a href="#" target="_blank" rel="noopener noreferrer">
+      <div class="btn-frame-gradation">
+        <div class="btn-frame-gradation-wrap">
+          <span class="gradient"></span>
+          CONTACT US
+        </div>
+      </div>
+    </a>
+  </div>
+</div>
+        
+</body>
+</html>
